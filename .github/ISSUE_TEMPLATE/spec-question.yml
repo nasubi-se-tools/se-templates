@@ -1,0 +1,47 @@
+name: 仕様確認
+description: 仕様の未決・確認事項を、判定できる形で残すためのテンプレート
+title: "[仕様確認] "
+labels: ["spec-question"]
+body:
+  - type: textarea
+    id: question
+    attributes:
+      label: 確認したいこと（1件だけ）
+      description: 複数ある場合はIssueを分ける。1Issue=1判定。
+      placeholder: 例）申請を取り消したとき、承認済みのデータはどう扱うか
+    validations:
+      required: true
+  - type: textarea
+    id: options
+    attributes:
+      label: 選択肢と、それぞれの影響
+      placeholder: |
+        A案: 取消時に承認済みデータも無効化する（影響: 集計から外れる）
+        B案: 承認済みは残し、取消は次回申請から反映（影響: 集計と画面で差が出る）
+    validations:
+      required: true
+  - type: textarea
+    id: recommendation
+    attributes:
+      label: 提案（推奨案と理由）
+      description: 質問だけで投げず、推奨案を添えると回答が速くなる。
+      placeholder: 例）A案を推奨。理由は集計との整合が保てるため。
+  - type: input
+    id: decider
+    attributes:
+      label: 決める人
+      placeholder: 例）業務担当（未定の場合は「未定」と書く）
+    validations:
+      required: true
+  - type: input
+    id: deadline
+    attributes:
+      label: 決定期限と、決まらない場合の代替案
+      placeholder: 例）1/15まで。決まらなければB案で実装し、後日差し替え可能にしておく
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: 決まった後の受入条件（判定できる1行）
+      placeholder: 例）承認済み申請を取り消すと、集計画面の件数が1減ること
